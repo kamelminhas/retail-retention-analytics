@@ -1,0 +1,106 @@
+{
+  "name": "Retention",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Cohorts",
+        "columns": [
+          {
+            "name": "Cohort",
+            "dataType": "string",
+            "sourceColumn": "Cohort",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Basket",
+            "dataType": "string",
+            "sourceColumn": "Basket",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Acquired",
+            "dataType": "int64",
+            "sourceColumn": "Acquired",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Buyers30",
+            "dataType": "int64",
+            "sourceColumn": "Buyers30",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Buyers90",
+            "dataType": "int64",
+            "sourceColumn": "Buyers90",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Cents90",
+            "dataType": "int64",
+            "sourceColumn": "Cents90",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "RepeatCents90",
+            "dataType": "int64",
+            "sourceColumn": "RepeatCents90",
+            "summarizeBy": "sum"
+          }
+        ],
+        "measures": [
+          {
+            "name": "New customers",
+            "expression": "SUM(Cohorts[Acquired])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "30 day repeat",
+            "expression": "DIVIDE(SUM(Cohorts[Buyers30]), [New customers])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "90 day repeat",
+            "expression": "DIVIDE(SUM(Cohorts[Buyers90]), [New customers])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Repeat dollars per customer",
+            "expression": "DIVIDE(SUM(Cohorts[RepeatCents90]), 100 * [New customers])",
+            "formatString": "$#,0.00"
+          },
+          {
+            "name": "90 day sales",
+            "expression": "SUM(Cohorts[Cents90]) / 100",
+            "formatString": "$#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Cohorts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [Cohort = text, Basket = text, Acquired = Int64.Type, Buyers30 = Int64.Type, Buyers90 = Int64.Type, Cents90 = Int64.Type, RepeatCents90 = Int64.Type], {",
+                "{\"1997-01\", \"1 CD\", 3928, 553, 973, 11570462, 4820484},",
+                "{\"1997-01\", \"2 CDs\", 1783, 320, 553, 8617132, 3067262},",
+                "{\"1997-01\", \"3+ CDs\", 2135, 501, 819, 23241966, 8919952},",
+                "{\"1997-02\", \"1 CD\", 4299, 628, 1026, 12021296, 4952208},",
+                "{\"1997-02\", \"2 CDs\", 1996, 362, 618, 10113365, 4069683},",
+                "{\"1997-02\", \"3+ CDs\", 2181, 499, 784, 23032991, 8052417},",
+                "{\"1997-03\", \"1 CD\", 3693, 510, 862, 9579552, 3640456},",
+                "{\"1997-03\", \"2 CDs\", 1656, 317, 542, 7877603, 2894013},",
+                "{\"1997-03\", \"3+ CDs\", 1899, 425, 710, 20470608, 7652439}",
+                "})"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
