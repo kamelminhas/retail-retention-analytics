@@ -49,6 +49,24 @@
             "dataType": "int64",
             "sourceColumn": "RepeatCents90",
             "summarizeBy": "sum"
+          },
+          {
+            "name": "Eligible31",
+            "dataType": "int64",
+            "sourceColumn": "Eligible31",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "LateBuyers",
+            "dataType": "int64",
+            "sourceColumn": "LateBuyers",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "LateCents",
+            "dataType": "int64",
+            "sourceColumn": "LateCents",
+            "summarizeBy": "sum"
           }
         ],
         "measures": [
@@ -73,6 +91,26 @@
             "formatString": "$#,0.00"
           },
           {
+            "name": "Eligible on day 31",
+            "expression": "SUM(Cohorts[Eligible31])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late buyers",
+            "expression": "SUM(Cohorts[LateBuyers])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Late return rate",
+            "expression": "DIVIDE([Late buyers], [Eligible on day 31])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Late spend per buyer",
+            "expression": "DIVIDE(SUM(Cohorts[LateCents]), 100 * [Late buyers])",
+            "formatString": "$#,0.00"
+          },
+          {
             "name": "90 day sales",
             "expression": "SUM(Cohorts[Cents90]) / 100",
             "formatString": "$#,0.00"
@@ -85,16 +123,16 @@
             "source": {
               "type": "m",
               "expression": [
-                "#table(type table [Cohort = text, Basket = text, Acquired = Int64.Type, Buyers30 = Int64.Type, Buyers90 = Int64.Type, Cents90 = Int64.Type, RepeatCents90 = Int64.Type], {",
-                "{\"1997-01\", \"1 CD\", 3928, 553, 973, 11570462, 4820484},",
-                "{\"1997-01\", \"2 CDs\", 1783, 320, 553, 8617132, 3067262},",
-                "{\"1997-01\", \"3+ CDs\", 2135, 501, 819, 23241966, 8919952},",
-                "{\"1997-02\", \"1 CD\", 4299, 628, 1026, 12021296, 4952208},",
-                "{\"1997-02\", \"2 CDs\", 1996, 362, 618, 10113365, 4069683},",
-                "{\"1997-02\", \"3+ CDs\", 2181, 499, 784, 23032991, 8052417},",
-                "{\"1997-03\", \"1 CD\", 3693, 510, 862, 9579552, 3640456},",
-                "{\"1997-03\", \"2 CDs\", 1656, 317, 542, 7877603, 2894013},",
-                "{\"1997-03\", \"3+ CDs\", 1899, 425, 710, 20470608, 7652439}",
+                "#table(type table [Cohort = text, Basket = text, Acquired = Int64.Type, Buyers30 = Int64.Type, Buyers90 = Int64.Type, Cents90 = Int64.Type, RepeatCents90 = Int64.Type, Eligible31 = Int64.Type, LateBuyers = Int64.Type, LateCents = Int64.Type], {",
+                "{\"1997-01\", \"1 CD\", 3928, 553, 973, 11570462, 4820484, 3375, 420, 1584805},",
+                "{\"1997-01\", \"2 CDs\", 1783, 320, 553, 8617132, 3067262, 1463, 233, 1011211},",
+                "{\"1997-01\", \"3+ CDs\", 2135, 501, 819, 23241966, 8919952, 1634, 318, 2288990},",
+                "{\"1997-02\", \"1 CD\", 4299, 628, 1026, 12021296, 4952208, 3671, 398, 1403861},",
+                "{\"1997-02\", \"2 CDs\", 1996, 362, 618, 10113365, 4069683, 1634, 256, 1207130},",
+                "{\"1997-02\", \"3+ CDs\", 2181, 499, 784, 23032991, 8052417, 1682, 285, 2016877},",
+                "{\"1997-03\", \"1 CD\", 3693, 510, 862, 9579552, 3640456, 3183, 352, 1166766},",
+                "{\"1997-03\", \"2 CDs\", 1656, 317, 542, 7877603, 2894013, 1339, 225, 968885},",
+                "{\"1997-03\", \"3+ CDs\", 1899, 425, 710, 20470608, 7652439, 1474, 285, 1875258}",
                 "})"
               ]
             }

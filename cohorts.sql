@@ -16,7 +16,12 @@ SELECT id, substr(acquired,1,7) AS Cohort,
  SUM(CASE WHEN age BETWEEN 1 AND 90 THEN cents ELSE 0 END) AS ReturnRevenue90
 FROM aged GROUP BY id,acquired;
 
+-- Cohort export
 SELECT Cohort,Basket,COUNT(*) AS Acquired,SUM(Repeat30) AS Buyers30,
  SUM(Repeat90) AS Buyers90,SUM(Revenue90) AS Cents90,
- SUM(ReturnRevenue90) AS RepeatCents90
+ SUM(ReturnRevenue90) AS RepeatCents90,
+ -- Freeze eligibility at the end of day 30. Never select customers on future behaviour.
+ SUM(Repeat30 = 0) AS Eligible31,
+ SUM(CASE WHEN Repeat30 = 0 THEN Repeat90 ELSE 0 END) AS LateBuyers,
+ SUM(CASE WHEN Repeat30 = 0 THEN ReturnRevenue90 ELSE 0 END) AS LateCents
 FROM customers GROUP BY Cohort,Basket ORDER BY Cohort,Basket;

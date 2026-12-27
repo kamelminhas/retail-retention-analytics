@@ -1,36 +1,691 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kamel Minhas · Retail retention</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#122f31;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}main{max-width:1130px;margin:auto;padding:0 4% 48px}header,nav,.head,.filters,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{padding:25px 0;border-bottom:1px solid #ccd5cf}header b{font-size:19px;letter-spacing:-.6px}small,footer,label,.caption{color:#4a6666;font-size:13px}nav{gap:4px}button,select{cursor:pointer;font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:8px;border:1px solid transparent;color:inherit;background:transparent}button:hover{background:#e0e9e4}button.on{background:#133b3c;color:white}select{background:white;border-color:#c8d5ce;margin-left:6px}h1{font:normal clamp(33px,4.7vw,56px)/1.08 Georgia;letter-spacing:-1.6px;margin:12px 0}h2{font-size:18px;letter-spacing:-.35px;margin:0}p{margin:8px 0;max-width:760px}.tag{margin-top:34px;letter-spacing:2px;font:bold 11px monospace;color:#107260}.filters{justify-content:flex-start;margin:22px 0 16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#113839;color:white;border-radius:14px;padding:21px 0}.metrics div{padding:0 22px;border-right:1px solid #416262}.metrics div:last-child{border:0}.metrics small{color:#c2dfd7;display:block}.metrics b{font-size:clamp(23px,3vw,34px);font-weight:550;letter-spacing:-1px}article{padding:22px 24px;background:white;border-radius:14px;margin-top:16px;border:1px solid #dde4df}svg{display:block;width:100%;margin:12px 0}text{font:12px system-ui;fill:#4f6666}.note{background:#e2eee7;border-left:4px solid #13806e;padding:12px 16px;font-size:15px;margin-top:16px}.scroll{overflow:auto}table{width:100%;font-size:14px;border-collapse:collapse}td,th{text-align:right;padding:10px 8px;border-bottom:1px solid #e2e9e5;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:#4d6867;font-size:13px}footer{margin-top:22px}summary{cursor:pointer;font-weight:600}.bar{height:13px;border-radius:3px;margin:6px 0}.row{display:grid;grid-template-columns:68px auto 60px;align-items:center;gap:12px;margin:20px 0}.row b{text-align:right}a{color:#05665b}@media(max-width:650px){.metrics{grid-template-columns:1fr 1fr;gap:12px 0;padding:16px 0}.metrics div{padding:0 13px}.metrics div:nth-child(2){border:0}article{padding:16px 12px}button{padding:8px 10px}label{display:flex;align-items:center}.filters{gap:6px}header{padding:14px 0}.tag{margin-top:22px}select{padding:7px}.row{gap:6px}}
-</style><main><header><b>Kamel Minhas <small> ／ Analytics</small></b><nav>Retail retention</nav></header><section></section><footer>McMaster University · Mathematics & Statistics <span>Portfolio edition · December 2026</span></footer></main>
-<script>
-const D={"c":[{"Cohort":"1997-01","Basket":"1 CD","Acquired":3928,"Buyers30":553,"Buyers90":973,"Cents90":11570462,"RepeatCents90":4820484},{"Cohort":"1997-01","Basket":"2 CDs","Acquired":1783,"Buyers30":320,"Buyers90":553,"Cents90":8617132,"RepeatCents90":3067262},{"Cohort":"1997-01","Basket":"3+ CDs","Acquired":2135,"Buyers30":501,"Buyers90":819,"Cents90":23241966,"RepeatCents90":8919952},{"Cohort":"1997-02","Basket":"1 CD","Acquired":4299,"Buyers30":628,"Buyers90":1026,"Cents90":12021296,"RepeatCents90":4952208},{"Cohort":"1997-02","Basket":"2 CDs","Acquired":1996,"Buyers30":362,"Buyers90":618,"Cents90":10113365,"RepeatCents90":4069683},{"Cohort":"1997-02","Basket":"3+ CDs","Acquired":2181,"Buyers30":499,"Buyers90":784,"Cents90":23032991,"RepeatCents90":8052417},{"Cohort":"1997-03","Basket":"1 CD","Acquired":3693,"Buyers30":510,"Buyers90":862,"Cents90":9579552,"RepeatCents90":3640456},{"Cohort":"1997-03","Basket":"2 CDs","Acquired":1656,"Buyers30":317,"Buyers90":542,"Cents90":7877603,"RepeatCents90":2894013},{"Cohort":"1997-03","Basket":"3+ CDs","Acquired":1899,"Buyers30":425,"Buyers90":710,"Cents90":20470608,"RepeatCents90":7652439}]}, el=document.querySelector('section'),nav=document.querySelector('nav'),teal='#087969',red='#c45735',blue='#657ba5';
-let tab=0,state={venue:'All games',exclude:'Keep all',pair:'PEP/KO',cost:'10',month:'All months'};
-const pct=x=>(100*x).toFixed(1)+'%',ret=x=>(100*x).toFixed(2)+'%',num=x=>x.toLocaleString('en-US'),sign=x=>(x>0?'+':'')+x,money=x=>'$'+x.toFixed(2);
-function filter(label,k,opts){return '<label>'+label+'<select data-key="'+k+'">'+opts.map(v=>'<option '+(state[k]==v?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'}
-function head(tag,title,desc,controls,metrics){return '<div class=tag>'+tag+'</div><h1>'+title+'</h1><p>'+desc+'</p><div class=filters>'+controls+'</div><div class=metrics>'+metrics.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>'}
-function table(labels,rows){return '<div class=scroll><table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
-function box(title,content){return '<article><h2>'+title+'</h2>'+content+'</article>'}
-function note(t){return '<div class=note>'+t+'</div>'}
-function chart(a,b,labels,bars){
- const w=Math.max(280,el.clientWidth-(innerWidth<650?26:50)),h=251,n=a.length,lo=bars?-30:Math.floor(Math.min(...a,...b,1)*10)/10,hi=bars?50:Math.ceil(Math.max(...a,...b,1)*10)/10;
- const dx=(w-52)/n,X=i=>42+(i+.5)*dx,Y=v=>12+208*(hi-v)/(hi-lo);
- let s='<svg role="img" aria-label="'+(bars?'Points above or below opponent by game':'Growth of one dollar with and without the filter')+'" viewBox="0 0 '+w+' '+h+'">';
- for(let i=0;i<=4;i++){let v=lo+(hi-lo)*i/4,y=Y(v);s+='<path stroke="#e0e7e4" d="M40 '+y+'H'+w+'"/><text x="33" y="'+(y+4)+'" text-anchor="end">'+(bars?v:v.toFixed(2))+'</text>'}
- s+='<path stroke="#849d98" stroke-dasharray="4 3" d="M40 '+Y(bars?0:1)+'H'+w+'"/>'
- if(bars)a.forEach((v,i)=>s+='<rect x="'+(X(i)-dx*.36)+'" y="'+Y(Math.max(0,v))+'" width="'+(dx*.72)+'" height="'+Math.abs(Y(v)-Y(0))+'" rx="2" fill="'+(v>0?teal:red)+'"><title>'+labels[i]+' · '+sign(v)+'</title></rect>');
- else [b,a].forEach((arr,j)=>s+='<polyline fill="none" stroke="'+(j?teal:blue)+'" stroke-width="2.4" points="'+arr.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>')
- const ticks=w<530?3:6;
- for(let i=0;i<ticks;i++){let k=Math.round(i*(n-1)/(ticks-1));s+='<text text-anchor="middle" x="'+Math.min(w-23,X(k))+'" y="243">'+(bars?labels[k].slice(5,10):labels[k].slice(0,4))+'</text>'}
- return s+'</svg>'
-}
-function retail(){
- const sum=(a,k)=>a.reduce((x,y)=>x+y[k],0),d=D.c.filter(x=>state.month=='All months'||x.Cohort==state.month),calc=a=>{let n=sum(a,'Acquired');return [n,sum(a,'Buyers30')/n,sum(a,'Buyers90')/n,sum(a,'RepeatCents90')/100/n]},[n,x,y,z]=calc(d),rows=['1 CD','2 CDs','3+ CDs'].map(b=>[b,...calc(d.filter(r=>r.Basket==b))]);
- return head('03 / RETAIL   ·   CDNOW   /   Q1 1997','Who came back for more music?','Customers who bought more CDs on their first day returned more often in each of the three monthly cohorts. A repeat purchase must happen on a later calendar day.',filter('First purchase','month',['All months','1997-01','1997-02','1997-03']),[['New customers',num(n)],['Back by day 30',pct(x)],['Back by day 90',pct(y)],['Repeat $ / customer',money(z)]])+
- box('Repeat purchase rate by first-day basket','<small>30 days in blue · 90 days in green · common scale from 0 to 50%</small>'+rows.map(([b,n,x,y])=>'<div class=row><strong>'+b+'</strong><div><div class=bar style="background:'+blue+';width:'+x*200+'%"></div><div class=bar style="background:'+teal+';width:'+y*200+'%"></div></div><b>'+pct(x)+'<br>'+pct(y)+'</b></div>').join('')+note('The 90-day gap between customers buying 3+ CDs and one CD was '+((rows[2][3]-rows[0][3])*100).toFixed(1)+' percentage points. Larger baskets may reflect an existing interest in music. A randomized offer could test whether encouraging a larger first purchase increases retention.'))+
- box('Revenue after the first day',table(['Basket','Customers','30 days','90 days','Repeat $ / customer'],rows.map(([b,n,x,y,z])=>[b,num(n),pct(x),pct(y),money(z)]))+'<p class=caption>Repeat revenue covers days 1–90 and includes zeros for customers who never returned. All customers have complete follow-up.</p>')+
- '<p class=caption><a href="https://brucehardie.com/notes/026/notes_on_CDNOW_master.pdf">CDNOW master data</a> via Lifetimes · 69,659 transaction rows. Multiple same-day purchases count as one visit.</p>'
-}
-function draw(){el.innerHTML=retail()}
-el.onchange=e=>{let k=e.target.dataset.key;state[k]=e.target.value;draw();el.querySelector('[data-key='+k+']').focus()};
-window.onresize=draw;draw()
-</script></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CDNOW • The second purchase | Kamel Minhas</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #122f36;
+        --muted: #4e6769;
+        --rule: #cdd9d6;
+        --teal: #087664;
+        --blue: #41699e;
+        --lime: #d7f581;
+        background: #f4f6f1;
+        color: var(--ink);
+        font:
+          16px/1.48 system-ui,
+          sans-serif;
+        margin: 0;
+        font-variant-numeric: tabular-nums;
+      }
+      main {
+        width: min(1150px, 93%);
+        margin: auto;
+        padding-bottom: 32px;
+      }
+      header,
+      footer,
+      .flex,
+      .control,
+      .rail {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        font-size: 14px;
+        padding: 22px 0;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        color: var(--teal);
+      }
+      .hero,
+      .box,
+      .calc {
+        border-radius: 18px;
+        padding: clamp(18px, 3vw, 36px);
+      }
+      .hero {
+        background: var(--ink);
+        color: white;
+        position: relative;
+        overflow: hidden;
+        padding-right: 26%;
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        right: -6%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 31%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle, #122f36 0 3%, var(--lime) 3.3% 25%, transparent 25.2%),
+          repeating-radial-gradient(circle, #30565b 0 1px, #16383e 2px 5px);
+        box-shadow: 0 0 0 1px #527474;
+      }
+      .tag {
+        font:
+          bold 12px/1.4 ui-monospace,
+          monospace;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+      .hero .tag,
+      .calc .tag,
+      .hero strong,
+      .calc output {
+        color: var(--lime);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(34px, 4.6vw, 62px)/1.03 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 13px 0;
+      }
+      h2 {
+        font-size: 21px;
+        line-height: 1.24;
+        letter-spacing: -0.5px;
+      }
+      p {
+        max-width: 78ch;
+      }
+      .hero p {
+        color: #e4efe9;
+        max-width: 68ch;
+      }
+      .rail {
+        padding: 20px 0;
+      }
+      button,
+      select {
+        font: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        color: inherit;
+        background: white;
+        border: 1px solid #96afaa;
+        padding: 9px 13px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--teal);
+      }
+      :focus-visible {
+        outline: 3px solid #e6802c;
+        outline-offset: 3px;
+      }
+      select {
+        margin-left: 6px;
+      }
+      button[aria-pressed="true"] {
+        color: white;
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.22fr 1fr;
+        gap: 16px;
+      }
+      .box {
+        border: 1px solid var(--rule);
+        background: white;
+        min-width: 0;
+      }
+      .box p,
+      .caption,
+      footer {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .box h2,
+      .calc h2 {
+        margin: 7px 0 10px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 58px 1fr 54px;
+        gap: 8px;
+        align-items: center;
+        margin: 20px 0;
+        font-size: 14px;
+      }
+      .row b {
+        text-align: right;
+      }
+      .track {
+        height: 10px;
+        background: #eff3f2;
+        border-radius: 2px;
+        overflow: hidden;
+        margin: 6px 0;
+      }
+      .bar {
+        height: 100%;
+        background: var(--teal);
+      }
+      .early {
+        background: var(--blue);
+      }
+      .trend {
+        border-top: 1px solid var(--rule);
+        padding-top: 14px;
+        margin-top: 21px;
+      }
+      .switch {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: 20px 0 12px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 15px 0;
+      }
+      .metrics strong {
+        font:
+          normal 34px Georgia,
+          serif;
+        display: block;
+      }
+      .metrics span,
+      .caption {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #context {
+        background: #e8f4ee;
+        color: #115544;
+        padding: 14px;
+        border-radius: 8px;
+      }
+      .calc {
+        background: var(--ink);
+        color: white;
+        margin: 16px 0;
+      }
+      .calc p {
+        color: #d6e5e6;
+        font-size: 14px;
+      }
+      .calc .grid {
+        margin-top: 20px;
+        gap: clamp(20px, 5vw, 75px);
+        grid-template-columns: 1fr 1fr;
+      }
+      .control {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .calc label {
+        display: block;
+        margin-bottom: 11px;
+      }
+      input {
+        width: 100%;
+        accent-color: var(--lime);
+        cursor: pointer;
+        margin: 8px 0 0;
+        display: block;
+      }
+      .calc button {
+        background: transparent;
+        color: white;
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      .result {
+        background: #f5f8ed;
+        color: var(--ink);
+        border-radius: 12px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .result .tag {
+        color: var(--teal);
+      }
+      .result p {
+        color: var(--muted);
+      }
+      .result b {
+        font:
+          normal clamp(35px, 4vw, 48px) Georgia,
+          serif;
+        display: block;
+        color: var(--teal);
+        margin: 5px 0;
+      }
+      .result .loss {
+        color: #a33c25;
+      }
+      #math {
+        padding-top: 12px;
+        margin-top: 12px;
+        border-top: 1px solid var(--rule);
+      }
+      table {
+        width: 100%;
+        font-size: 14px;
+        border-collapse: collapse;
+        text-align: right;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 12px 9px;
+        border-bottom: 1px solid var(--rule);
+      }
+      th {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      tbody tr.active {
+        background: #e8f4ee;
+      }
+      .scroll {
+        overflow: auto;
+        margin: 14px 0;
+      }
+      details {
+        margin-top: 18px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details p {
+        margin: 10px 0;
+      }
+      @media (max-width: 810px) {
+        .grid,
+        .calc .grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding-right: 18px;
+        }
+        .hero:after {
+          display: none;
+        }
+        .rail {
+          font-size: 14px;
+        }
+        .metrics strong {
+          font-size: 31px;
+        }
+        header,
+        footer {
+          font-size: 12px;
+        }
+        .row {
+          margin: 14px 0;
+        }
+        h1 {
+          font-size: 40px;
+        }
+        .box,
+        .calc {
+          padding: 20px;
+        }
+        .metrics {
+          padding-top: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong>Kamel Minhas &nbsp; / &nbsp; Retail analytics</strong
+        ><a href="https://github.com/kamelminhas/retail-retention-analytics"
+          >View SQL &amp; Power BI ↗</a
+        >
+      </header>
+      <div class="hero">
+        <div class="tag">CDNOW &nbsp; / &nbsp; Q1 1997 &nbsp; / &nbsp; 23,570 customers</div>
+        <h1>Who gets the next offer?</h1>
+        <p>
+          One-CD buyers offer the largest audience. But a $3 coupon needs a smaller lift to pay off
+          among <strong>3+ CD buyers</strong> because they spent more when they returned. Under the
+          starting assumptions, I’d test there first.
+        </p>
+      </div>
+      <div class="rail">
+        <label
+          >First purchase
+          <select id="month">
+            <option value="">All three months</option>
+            <option value="1997-01">January</option>
+            <option value="1997-02">February</option>
+            <option value="1997-03">March</option>
+          </select></label
+        ><span id="scope" class="caption"></span>
+      </div>
+      <div class="grid">
+        <section class="box">
+          <div class="tag">01 &nbsp; Observed behaviour</div>
+          <h2>Who came back?</h2>
+          <p>By first-day basket size, on a common 0–50% scale.</p>
+          <div class="caption" style="margin-top: 14px">
+            <strong style="color: #41699e">■ By day 30</strong> &nbsp;
+            <strong style="color: #087664">■ By day 90</strong>
+          </div>
+          <div id="bars"></div>
+          <p class="trend" id="gap"></p>
+        </section>
+        <section class="box">
+          <div class="tag">02 &nbsp; Day 31 audience</div>
+          <h2>Exclude early returns</h2>
+          <p>
+            Choose a first basket. Only customers with no repeat purchase through day 30 qualify.
+          </p>
+          <div class="switch" role="group" aria-label="First basket" id="baskets">
+            <button>1 CD</button><button>2 CDs</button><button>3+ CDs</button>
+          </div>
+          <div id="audience" aria-live="polite"></div>
+        </section>
+      </div>
+      <section class="calc">
+        <div class="flex">
+          <div class="tag">03 &nbsp; Hypothetical experiment</div>
+          <button id="reset">Reset assumptions</button>
+        </div>
+        <h2>Would a discount pay for itself?</h2>
+        <p id="scenario"></p>
+        <div class="grid">
+          <div>
+            <label
+              ><span class="control"
+                >Gross margin before offer <output id="mo" for="margin"></output></span
+              ><input id="margin" type="range" min="10" max="70" value="40" step="1"
+            /></label>
+            <label
+              ><span class="control"
+                >Discount per returning buyer <output id="do" for="discount"></output></span
+              ><input id="discount" type="range" min="0" max="10" value="3" step=".5"
+            /></label>
+            <label
+              ><span class="control">Cost per contact <output id="co" for="cost"></output></span
+              ><input id="cost" type="range" min="0" max="2" value=".1" step=".05"
+            /></label>
+            <label
+              ><span class="control"
+                >Assumed increase in return rate <output id="lo" for="lift"></output></span
+              ><input id="lift" type="range" min="0" max="12" value="3" step=".1"
+            /></label>
+          </div>
+          <div class="result" aria-live="polite">
+            <div class="tag">Net change per 1,000 offers</div>
+            <b id="net"></b>
+            <div id="threshold"></div>
+            <p id="math"></p>
+          </div>
+        </div>
+      </section>
+      <section class="box">
+        <div class="tag">04 &nbsp; Evidence</div>
+        <h2>Compare the three audiences</h2>
+        <p>
+          Each row starts with all new customers in that basket. The last four columns cover
+          customers who had not returned by day 30. Net change uses the current scenario per 1,000
+          offers.
+        </p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Cohort comparison">
+          <table>
+            <thead>
+              <tr>
+                <th>Basket</th>
+                <th>Customers</th>
+                <th>Back by day 90</th>
+                <th>Repeat $ / new buyer</th>
+                <th>Eligible</th>
+                <th>Back days 31–90</th>
+                <th>$ / late buyer</th>
+                <th>Net / 1,000</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="test"></p>
+        <details>
+          <summary>How the test would work</summary>
+          <p>
+            In a new cohort, randomly assign eligible customers within each basket and acquisition
+            month to a single offer or a no-offer holdout in equal proportions. Compare 60-day
+            contribution per assigned customer, including non-buyers, fulfilment costs, discounts
+            and outreach. With the default assumptions, use the 3+ CD segment as the primary test.
+            Estimate uncertainty before rolling out.
+          </p>
+          <p>
+            The model prices a single discount for every returning customer who received the offer,
+            even those who would have returned anyway. Each incremental returner is assumed to spend
+            the historical average for late buyers. The assumed absolute lift is in percentage
+            points. Margin, costs and lift are illustrative. The data contain no randomized offer
+            assignments.
+          </p>
+          <p>
+            Per contact, expected incremental contribution equals lift × average late spend ×
+            margin, less discount × (baseline rate + lift), less contact cost. Rates enter the
+            formula as fractions. If a discount consumes the entire incremental margin, increasing
+            the return rate cannot generate a profit.
+          </p>
+        </details>
+        <details>
+          <summary>Data and definitions</summary>
+          <p>
+            The
+            <a href="https://brucehardie.com/notes/026/notes_on_CDNOW_master.pdf">CDNOW dataset</a>
+            has 69,659 records. SQLite groups all day-zero purchases into one basket. Repeat sales
+            exclude day zero. A customer who returns on day 30 is excluded from the offer. Day 90 is
+            included. Repeat dollars per new buyer include zeros. Late spend uses customers who
+            first return on days 31–90 and sums their purchases through day 90.
+          </p>
+          <p>
+            There are 255 identical rows beyond their first occurrences. Without transaction IDs we
+            retain them, which can affect basket size and reported spend. These historical figures
+            describe CDNOW customers in 1997. Differences between groups do not measure an offer’s
+            effect.
+          </p>
+        </details>
+      </section>
+      <footer>
+        Analysis by Kamel Minhas · McMaster University <span>SQLite / pandas / Power BI</span>
+      </footer>
+    </main>
+    <script type="application/json" id="cohorts">[{"Cohort":"1997-01","Basket":"1 CD","Acquired":3928,"Buyers30":553,"Buyers90":973,"Cents90":11570462,"RepeatCents90":4820484,"Eligible31":3375,"LateBuyers":420,"LateCents":1584805},{"Cohort":"1997-01","Basket":"2 CDs","Acquired":1783,"Buyers30":320,"Buyers90":553,"Cents90":8617132,"RepeatCents90":3067262,"Eligible31":1463,"LateBuyers":233,"LateCents":1011211},{"Cohort":"1997-01","Basket":"3+ CDs","Acquired":2135,"Buyers30":501,"Buyers90":819,"Cents90":23241966,"RepeatCents90":8919952,"Eligible31":1634,"LateBuyers":318,"LateCents":2288990},{"Cohort":"1997-02","Basket":"1 CD","Acquired":4299,"Buyers30":628,"Buyers90":1026,"Cents90":12021296,"RepeatCents90":4952208,"Eligible31":3671,"LateBuyers":398,"LateCents":1403861},{"Cohort":"1997-02","Basket":"2 CDs","Acquired":1996,"Buyers30":362,"Buyers90":618,"Cents90":10113365,"RepeatCents90":4069683,"Eligible31":1634,"LateBuyers":256,"LateCents":1207130},{"Cohort":"1997-02","Basket":"3+ CDs","Acquired":2181,"Buyers30":499,"Buyers90":784,"Cents90":23032991,"RepeatCents90":8052417,"Eligible31":1682,"LateBuyers":285,"LateCents":2016877},{"Cohort":"1997-03","Basket":"1 CD","Acquired":3693,"Buyers30":510,"Buyers90":862,"Cents90":9579552,"RepeatCents90":3640456,"Eligible31":3183,"LateBuyers":352,"LateCents":1166766},{"Cohort":"1997-03","Basket":"2 CDs","Acquired":1656,"Buyers30":317,"Buyers90":542,"Cents90":7877603,"RepeatCents90":2894013,"Eligible31":1339,"LateBuyers":225,"LateCents":968885},{"Cohort":"1997-03","Basket":"3+ CDs","Acquired":1899,"Buyers30":425,"Buyers90":710,"Cents90":20470608,"RepeatCents90":7652439,"Eligible31":1474,"LateBuyers":285,"LateCents":1875258}]</script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const data = JSON.parse($("cohorts").textContent);
+      const names = ["1 CD", "2 CDs", "3+ CDs"];
+      const buttons = [...$("baskets").children];
+      const count = (x) => x.toLocaleString("en-US"),
+        money = (x) => x.toLocaleString("en-US", { style: "currency", currency: "USD" }),
+        pct = (x) => (100 * x).toFixed(1) + "%";
+      let selected = 2,
+        groups;
+      function summarize(items) {
+        const sum = (k) => items.reduce((a, b) => a + b[k], 0);
+        const n = sum("Acquired"),
+          early = sum("Buyers30"),
+          back = sum("Buyers90"),
+          base = sum("Eligible31"),
+          late = sum("LateBuyers");
+        return {
+          n,
+          early,
+          back,
+          base,
+          late,
+          r30: early / n,
+          r90: back / n,
+          rate: late / base,
+          spend: sum("LateCents") / 100 / late,
+          repeat: sum("RepeatCents90") / 100 / n,
+        };
+      }
+      function draw() {
+        const items = data.filter((r) => !$("month").value || r.Cohort === $("month").value);
+        const all = summarize(items);
+        groups = names.map((name) => summarize(items.filter((x) => x.Basket === name)));
+        $("scope").textContent =
+          count(all.n) + " customers  /  " + pct(all.r90) + " returned by day 90";
+        $("bars").innerHTML = groups
+          .map(
+            (g, i) =>
+              '<div class="row"><strong>' +
+              names[i] +
+              '</strong><div><div class="track"><div class="bar early" style="width:' +
+              g.r30 * 200 +
+              '%"></div></div><div class="track"><div class="bar" style="width:' +
+              g.r90 * 200 +
+              '%"></div></div></div><b>' +
+              pct(g.r30) +
+              "<br>" +
+              pct(g.r90) +
+              "</b></div>",
+          )
+          .join("");
+        $("gap").textContent =
+          "The 3+ CD group returned " +
+          ((groups[2].r90 - groups[0].r90) * 100).toFixed(1) +
+          " percentage points more often by day 90. The one-CD group still brought back " +
+          count(groups[0].back) +
+          " buyers, compared with " +
+          count(groups[2].back) +
+          " in the 3+ group.";
+        buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === selected)));
+        const g = groups[selected];
+        $("audience").innerHTML =
+          '<div class="metrics"><div><strong>' +
+          count(g.base) +
+          "</strong><span>Eligible on day 31</span></div><div><strong>" +
+          pct(g.rate) +
+          '</strong><span>Back by day 90</span></div></div><p id="context">' +
+          count(g.late) +
+          " of those " +
+          count(g.base) +
+          " customers returned on days 31–90. A discount would also go to people who would have come back anyway.</p>";
+        $("rows").innerHTML = groups
+          .map(
+            (d, i) =>
+              '<tr class="' +
+              (selected === i ? "active" : "") +
+              '"><th scope="row">' +
+              names[i] +
+              "</th>" +
+              [
+                count(d.n),
+                count(d.back),
+                money(d.repeat),
+                count(d.base),
+                count(d.late),
+                money(d.spend),
+              ]
+                .map((v) => "<td>" + v + "</td>")
+                .join("") +
+              '<td class="sim"></td></tr>',
+          )
+          .join("");
+        $("test").textContent =
+          "A 50/50 test with an audience this size would split the " +
+          names[selected] +
+          " group into " +
+          count(Math.floor(g.base / 2)) +
+          " offers and " +
+          count(Math.ceil(g.base / 2)) +
+          " holdouts. Use a new cohort and verify sample size before launch.";
+        $("scenario").textContent =
+          names[selected] +
+          " · " +
+          $("month").selectedOptions[0].text +
+          " · Historical late buyers spent " +
+          money(g.spend) +
+          " each through day 90. Change the assumptions below.";
+        model();
+      }
+      function model() {
+        const g = groups[selected],
+          margin = +$("margin").value / 100,
+          disc = +$("discount").value,
+          cost = +$("cost").value,
+          lift = +$("lift").value / 100;
+        $("mo").value = Math.round(100 * margin) + "%";
+        $("do").value = money(disc);
+        $("co").value = money(cost);
+        $("lo").value = (100 * lift).toFixed(1) + " pp";
+        const gain = g.spend * margin,
+          extra = lift * gain * 1000,
+          discounts = disc * (g.rate + lift) * 1000,
+          total = extra - discounts - 1000 * cost;
+        $("net").textContent = money(total);
+        $("net").className = total < 0 ? "loss" : "";
+        document.querySelectorAll(".sim").forEach((cell, i) => {
+          const d = groups[i];
+          cell.textContent = money(
+            1000 * (lift * d.spend * margin - disc * (d.rate + lift) - cost),
+          );
+        });
+        const threshold = gain > disc ? (disc * g.rate + cost) / (gain - disc) : Infinity;
+        $("threshold").textContent =
+          threshold > 1 - g.rate
+            ? "No feasible lift makes the offer profitable."
+            : "Break-even lift ≈ " + (100 * threshold).toFixed(2) + " percentage points";
+        $("math").textContent =
+          money(extra) +
+          " extra gross profit − " +
+          money(discounts) +
+          " in discounts − " +
+          money(1000 * cost) +
+          " in outreach. Illustrative only.";
+      }
+      buttons.forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            selected = i;
+            draw();
+          }),
+      );
+      $("month").onchange = draw;
+      document.querySelectorAll("input").forEach((e) => (e.oninput = model));
+      $("reset").onclick = () => {
+        document.querySelectorAll("input").forEach((e) => (e.value = e.defaultValue));
+        model();
+      };
+      draw();
+    </script>
+  </body>
+</html>
